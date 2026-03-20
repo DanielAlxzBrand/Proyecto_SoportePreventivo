@@ -1,5 +1,5 @@
 # IT Infrastructure & Advanced Support Analytics
-### Proyecto de curso: Redes e Infraestructura 2026-03 
+### Proyecto mitad de curso: Redes e Infraestructura 2026-03 
 
 ## 1. Fase de Definición
 
