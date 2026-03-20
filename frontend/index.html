@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Soporte Preventivo - IT Support Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); height: 100vh; }
+        .login-card { border: none; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); overflow: hidden; }
+        .login-header { background: #0d6efd; color: white; padding: 30px; text-align: center; }
+        .btn-primary { border-radius: 10px; padding: 12px; font-weight: bold; }
+    </style>
+</head>
+<body class="d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card login-card">
+                    <div class="login-header">
+                        <i class="bi bi-shield-lock-fill" style="font-size: 3rem;"></i>
+                        <h4 class="mt-2">Soporte IT</h4>
+                        <p class="small opacity-75">Infraestructura & Soporte</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input type="text" id="userInput" class="form-control" placeholder="admin o tecnico">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                <input type="password" id="passInput" class="form-control" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100 mb-3" onclick="intentarLogin()" id="btnLogin">
+                            <span id="btnText">Ingresar al Sistema</span>
+                        </button>
+                        <div id="alertError" class="alert alert-danger d-none small"></div>
+                    </div>
+                </div>
+                <p class="text-center mt-4 text-muted small">&copy; 2026 Daniel Brand</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function intentarLogin() {
+            const user = document.getElementById('userInput').value;
+            const pass = document.getElementById('passInput').value;
+            const btn = document.getElementById('btnLogin');
+            const alertBox = document.getElementById('alertError');
+
+            // Efecto de carga
+            btn.disabled = true;
+            document.getElementById('btnText').innerHTML = '<span class="spinner-border spinner-border-sm"></span> Verificando...';
+
+            try {
+                const res = await fetch('http://api.danielbrand.it:5000/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({usuario: user, password: pass})
+                });
+
+                const data = await res.json();
+
+                if(res.ok) {
+                    localStorage.setItem('perfil', data.rol);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alertBox.innerText = data.error || "Error de conexión";
+                    alertBox.classList.remove('d-none');
+                    resetBtn();
+                }
+            } catch (e) {
+                alertBox.innerText = "Servidor offline. Ejecuta app.py";
+                alertBox.classList.remove('d-none');
+                resetBtn();
+            }
+        }
+
+        function resetBtn() {
+            const btn = document.getElementById('btnLogin');
+            btn.disabled = false;
+            document.getElementById('btnText').innerText = 'Ingresar al Sistema';
+        }
+    </script>
+</body>
+</html>
