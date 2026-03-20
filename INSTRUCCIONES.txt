@@ -1,0 +1,56 @@
+GUÍA DE INSTALACIÓN LOCAL - PROYECTO SOPORTE PREVENTIVO
+
+
+Este documento explica cómo ejecutar la aplicación en cualquier computador
+con Windows para que funcione la conexión entre el Front-end y el Back-end.
+
+1. INSTALACIÓN DE DEPENDENCIAS (BACKEND)
+
+- Abra una terminal (CMD o PowerShell) en la carpeta "backend".
+- Ejecute el siguiente comando para instalar las librerías necesarias:
+  
+  pip install flask flask-cors
+
+- Una vez instaladas, inicie el servidor de datos con:
+  
+  python app.py
+
+- IMPORTANTE: No cierre esta ventana. El servidor debe quedar corriendo 
+  en el puerto 5000.
+
+
+2. CONFIGURACIÓN DEL SERVIDOR WEB (FRONTEND)
+
+- Abra el Panel de Control de XAMPP.
+- Copie la carpeta "frontend" de este repositorio dentro de:
+  C:\xampp\htdocs\
+- En el Panel de XAMPP, haga clic en "Start" en el módulo Apache.
+
+
+3. CONFIGURACIÓN DE DOMINIOS (PASO CRUCIAL)
+
+Para que los botones y las gráficas funcionen, Windows debe reconocer los
+nombres de dominio del proyecto.
+
+- Busque el "Bloc de Notas" en el menú inicio.
+- Haga clic derecho y elija "Ejecutar como administrador".
+- Vaya a Archivo -> Abrir y busque esta ruta:
+  C:\Windows\System32\drivers\etc\hosts
+  (Si no ve archivos, cambie la opción de ".txt" a "Todos los archivos").
+
+- Al final del archivo, pegue estas dos líneas:
+
+127.0.0.1       soporte.danielbrand.it
+127.0.0.1       api.danielbrand.it
+
+- Guarde el archivo y ciérrelo.
+
+
+4. CÓMO VER LA PÁGINA
+
+Abra su navegador preferido y escriba la siguiente dirección:
+
+http://soporte.danielbrand.it
+
+
+Desarrollado por: Daniel Alexander Brand Garcia, Santiago Jose Becerra Peñalosa y Johan Suarez
